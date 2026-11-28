@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>AI Business Idea Generator</title>
+    <style>
+        body { font-family: Arial, sans-serif; text-align: center; margin-top: 50px; background-color: #f4f4f9; }
+        .box { background: white; padding: 30px; max-width: 400px; margin: auto; border-radius: 10px; box-shadow: 0 0 10px rgba(0,0,0,0.1); }
+        input { width: 90%; padding: 10px; margin: 10px 0; border: 1px solid #ccc; border-radius: 5px; }
+        button { padding: 10px 20px; background-color: #28a745; color: white; border: none; border-radius: 5px; cursor: pointer; }
+        #result { margin-top: 20px; font-weight: bold; color: #333; }
+    </style>
+</head>
+<body>
+    <div class="box">
+        <h2>AI Marketing Tagline Generator</h2>
+        <p>Apne product ka naam likhein:</p>
+        <input type="text" id="product" placeholder="Jaise: Coffee Shop, Shoes...">
+        <button onclick="generateTagline()">Generate AI Tagline</button>
+        <div id="result"></div>
+    </div>
+
+    <script>
+        async function generateTagline() {
+            const product = document.getElementById('product').value;
+            const response = await fetch('/generate', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ product: product })
+            });
+            const data = await response.json();
+            document.getElementById('result').innerText = data.tagline;
+        }
+    </script>
+</body>
+</html>
